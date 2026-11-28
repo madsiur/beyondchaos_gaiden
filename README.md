@@ -6,7 +6,7 @@ Original project:   https://github.com/abyssonym/beyondchaos_gaiden
 
 ### Running the randomizer
 
-Please run the command `python radorotds.py` using Python version 3.
+Please run the command `python randomizer.py` using Python version 3.
 
 ### Source rom file
 
@@ -20,13 +20,19 @@ Input a numerical seed value here, or leave it blank if you don't care.
 
 ### Flags
 
+`c`  Randomize characters.
+`i`  Randomize equipment stats.
 `m`  Randomize monsters.
+`p`  Randomize shops.
+`q`  Randomize equipment.
+`t`  Randomize treasure.
+`v`  Randomize nothing.
 
-Right now only the `m` flag has been tested for the RotDS hack. Use other flags or the "randomize all" option at your own risk.
+Note: Even though the character commands flag `o` is available in the menu, it cannot be used right now and will throw an error, stopping the ROM randomization. For the same reason you cannot randomize "all flag" by leaving the field blank because it would use character command flag `o`.
 
 ### Codes
 
-You can enter codes when you enter flags. For example, `m printme` would randomize monsters and activate the `printme` code. These are the currently available codes:
+You can enter codes when you enter flags. For example, `mp printme` would randomize monsters and shops and would activate the `printme` code. These are the currently available codes:
 
 `printme`   Produce text files of the printable objects in the `printme` directory.
 
@@ -36,6 +42,10 @@ The "randomness" option controls how extreme the randomizations are. At 0.0, alm
 ### Output files
 
 The randomizer will output a new, randomized rom with the seed in the filename.
+
+### Help wanted
+
+The RotDS version of this randomizer is a WIP, I myself do not have the RotDS knowledge to test seeds generated with it. If you have played RotDS before and want to test this randomizer, you are more than welcome to leave input, bug reports and/or comments by opening an issue on github or drop a comment on the FF6Hacking board.
 
 ### Special Thanks
 - Assassin17          SrBehemoth rows, control menu MP, formation randomosity, magic damage overflow, rage/mute fix, freeze/morph running animation fix, stacking immunities fix, step mine MP fix, and Gogo yellow streak patches
