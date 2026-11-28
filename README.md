@@ -45,7 +45,7 @@ The randomizer will output a new, randomized rom with the seed in the filename.
 
 ### Help wanted
 
-The RotDS version of this randomizer is a WIP, I myself do not have the RotDS knowledge to test seeds generated with it. If you have played RotDS before and want to test this randomizer, you are more than welcome to leave input, bug reports and/or comments by opening an issue on github or drop a comment on the FF6Hacking board.
+The RotDS version of this randomizer is a WIP, I myself do not have the RotDS knowledge to test seeds generated with it. If you have played RotDS before and want to test this randomizer, you are more than welcome to leave input, bug reports and/or comments by opening an issue on github or drop a comment on the FF6Hacking board in this thread: https://www.ff6hacking.com/forums/thread-4558.html.
 
 ### Special Thanks
 - Assassin17          SrBehemoth rows, control menu MP, formation randomosity, magic damage overflow, rage/mute fix, freeze/morph running animation fix, stacking immunities fix, step mine MP fix, and Gogo yellow streak patches
