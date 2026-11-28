@@ -16,6 +16,22 @@ from itertools import combinations
 from os import path
 from traceback import format_exc
 
+from printme import (get_byte_string_flags, STATUS_ROTDS_1, STATUS_ROTDS_2,
+                     STATUS_ROTDS_MONSTER_3, 
+                     STATUS_ROTDS_MONSTER_4, ELEMENTS_ROTDS, MISC_ROTDS_MONSTER_1,
+                     MISC_ROTDS_MONSTER_2, ITEM_TYPE_FLAG,
+                     ITEM_FIELD_EFFECT, ITEM_STATUS_IMMUNITY_1,
+                     ITEM_STATUS_IMMUNITY_2, ITEM_STATUS_HELPFUL, RELIC_EFFECTS_1,
+                     RELIC_EFFECTS_2, RELIC_EFFECTS_3, RELIC_EFFECTS_4, RELIC_EFFECTS_5,
+                     ITEM_TARGETING_FLAGS, ITEM_STAT_BONUS,
+                     SPELL_FLAGS, WEAPON_FLAGS, ITEM_FLAGS, ITEM_ACTOR_STATUS_1,
+                     ITEM_ACTOR_STATUS_2, ITEM_ACTOR_STATUS_3, ITEM_ACTOR_STATUS_4,
+                     ITEM_STATUS_HARMFUL, ITEM_EVASION, ITEM_BLOCK_SPECIAL_EFFECT,
+                     ITEM_BLOCK_TYPE, WEAPON_SPECIAL_EFFECT, ITEM_SPECIAL_EFFECT,
+                     ITEM_SUBTYPE, ATTPOW_EXCLUSIONS, ITEM_SPECIAL_EFFECT,
+                     MAP_NAMES_ROTDS, get_flags_string, get_flags_string_from_byte,
+                     get_string_flags, ItemType)
+
 
 VERSION = "7.4"
 ALL_OBJECTS = None
@@ -405,8 +421,8 @@ class VanillaObject(TableObject):
 
 
 class JunctionObject(TableObject):
-    flag = 'j'
-    flag_description = 'additional "Junction" effects'
+    #flag = 'j'
+    #flag_description = 'additional "Junction" effects'
 
     jm = None
 
@@ -530,8 +546,8 @@ class JunctionObject(TableObject):
 
 
 class MusicObject(TableObject):
-    flag = 'u'
-    flag_description = 'music'
+    #flag = 'u'
+    #flag_description = 'music'
 
     def randomize(self):
         from johnnydmad.johnnydmad import (
@@ -605,8 +621,8 @@ class InitialMembitObject(TableObject):
 
 
 class RNGObject(TableObject):
-    flag = 'r'
-    flag_description = 'RNG'
+    #flag = 'r'
+    #flag_description = 'RNG'
 
     intershuffle_attributes = ['value']
 
@@ -644,7 +660,7 @@ class CmdChangeTAObject(TableObject, CmdChangeMixin):
 
 
 class CharPaletteObject(TableObject):
-    flag = 'l'
+    #flag = 'l'
 
     @classmethod
     def randomize_all(cls):
@@ -964,6 +980,7 @@ class ShopObject(TableObject):
     flag = 'p'
     flag_description = 'shops'
     #custom_random_enable = True
+    _printme = 'shops'
 
     def __repr__(self):
         s = '%s SHOP %x\n' % (self.shop_type.upper(), self.index)
@@ -1066,6 +1083,12 @@ class ShopObject(TableObject):
                 self.item_ids.append(i.index)
         self.item_ids = sorted(self.item_ids)
 
+    def printme(self):
+        s = f"{self.shop_type.capitalize()} Shop {self.index}\n"
+        for i in self.items:
+            s += f"{i.name.replace("_", " ").strip()} - {i.price}\n"
+        return s
+
 
 class MetamorphObject(TableObject):
     def __repr__(self):
@@ -1080,8 +1103,8 @@ class MetamorphObject(TableObject):
 
 
 class MagiciteObject(TableObject):
-    flag = 'g'
-    flag_description = 'magicite'
+    #flag = 'g'
+    #flag_description = 'magicite'
 
     @classmethod
     def randomize_all(cls):
@@ -1161,6 +1184,7 @@ class MonsterObject(TableObject):
     flag_description = 'monsters'
     custom_random_enable = True
     custom_difficulty_enable = False
+    _printme = 'monsters'
 
     magic_mutate_bit_attributes = {
         ('statuses', 'immunities'): (0xFFFFFFFF, 0xFFFFFF),
@@ -1173,7 +1197,7 @@ class MonsterObject(TableObject):
         'hit': None,
         'evade': None,
         'mblock': None,
-        'def': None,
+        'defense': None,
         'mdef': None,
         'mpow': None,
         'hp': None,
@@ -1184,7 +1208,7 @@ class MonsterObject(TableObject):
         }
 
     randomselect_attributes = [
-        'speed', 'attack', 'hit', 'evade', 'mblock', 'def', 'mdef', 'mpow',
+        'speed', 'attack', 'hit', 'evade', 'mblock', 'defense', 'mdef', 'mpow',
         'hp', 'xp', 'gp', 'level', 'morph_id', 'animation', 'special',
         ]
 
@@ -1463,7 +1487,7 @@ class MonsterObject(TableObject):
             difficulty = self.random_difficulty
 
         negative_attrs = ['speed', 'attack', 'hit', 'evade', 'mblock',
-                          'def', 'mdef', 'mpow', 'hp', 'mp', 'level']
+                          'defense', 'mdef', 'mpow', 'hp', 'mp', 'level']
         positive_attrs = ['xp', 'gp']
 
         for diffattr in positive_attrs + negative_attrs:
@@ -1520,6 +1544,48 @@ class MonsterObject(TableObject):
                 self.statuses ^= self.REFLECT
                 assert not self.statuses & self.REFLECT
 
+    def printme(self):
+        s =  "{0}. {1}\n".format(str(self.index), self.name.replace("_", " ").rstrip())
+        s += "/-----------------------------------\\\n"
+        s += "| HP: {0} | ATK: {1} | SPD: {2} |\n".format(str(self.hp).rjust(5, ' '), str(self.attack).rjust(4, ' '), str(self.speed).rjust(4, ' '))  
+        s += "| MP: {0} | DEF: {1} | HIT: {2} |\n".format(str(self.mp).rjust(5, ' '), str(self.defense).rjust(4, ' '), str(self.hit).rjust(4, ' ')) 
+        s += "| XP: {0} | MPOW: {1} | EVD: {2} |\n".format(str(self.xp).rjust(5, ' '), str(self.mpow).rjust(3, ' '), str(self.evade).rjust(4, ' '))
+        s += "| GP: {0} | MDEF: {1} | MBLK: {2} |\n".format(str(self.gp).rjust(5, ' '), str(self.mdef).rjust(3, ' '), str(self.mblock).rjust(3, ' '))
+        s += "\\-----------------------------------/\n"
+        l =  get_byte_string_flags(ELEMENTS_ROTDS, self.weakness)
+        t =  "WEAK: {0}\n".format(", ".join(l)) if l else ""
+        s += t
+        l =  get_byte_string_flags(ELEMENTS_ROTDS, self.absorb)
+        t =  "ABSORB: {0}\n".format(", ".join(l)) if l else ""
+        s += t
+        l =  get_byte_string_flags(ELEMENTS_ROTDS, self.null)
+        t =  "NULLIFY: {0}\n".format(", ".join(l)) if l else ""
+        s += t
+        l =  get_byte_string_flags(STATUS_ROTDS_1, self.statuses & 0x000000FF)
+        l += get_byte_string_flags(STATUS_ROTDS_2, (self.statuses >> 8) & 0x0000FF)
+        l += get_byte_string_flags(STATUS_ROTDS_MONSTER_3, (self.statuses >> 16) & 0x00FF)
+        l += get_byte_string_flags(STATUS_ROTDS_MONSTER_4, (self.statuses >> 24) & 0xFF)
+        t =  "AUTO: {0}\n".format(", ".join(l)) if l else ""
+        s += t
+        l =  get_byte_string_flags(STATUS_ROTDS_1, self.immunities & 0x0000FF)
+        l += get_byte_string_flags(STATUS_ROTDS_2, (self.immunities >> 8) & 0x00FF)
+        l += get_byte_string_flags(STATUS_ROTDS_MONSTER_3, (self.immunities >> 16) & 0xFF)
+        t = "IMMUNE: {0}\n".format(", ".join(l)) if l else ""
+        s += t
+        l =  get_byte_string_flags(MISC_ROTDS_MONSTER_1, self.misc1)
+        l += get_byte_string_flags(MISC_ROTDS_MONSTER_2, self.misc2)
+        t =  "MISC: {0}\n".format(", ".join(l)) if l else ""
+        s += t
+        steals = MonsterLootObject.get(self.index).steals
+        names = ", ".join(set(obj.name.replace("_", " ").strip() for obj in steals)) if steals else "Nothing" 
+        s += "Steal: {0}\n".format(names)
+        drops = MonsterLootObject.get(self.index).drops
+        names = ", ".join(set(obj.name.replace("_", " ").strip() for obj in drops)) if drops else "Nothing"   
+        s += "Drop: {0}\n".format(names)
+        names =  ", ".join(obj.name.replace("_", " ").strip() for obj in self.metamorph.items) if self.metamorph.items else "Nothing"
+        s += "Metamorph: {0}\n".format(names)
+        return s
+
 
 class MonsterLootObject(TableObject):
     flag = 't'
@@ -1543,6 +1609,10 @@ class MonsterLootObject(TableObject):
     @property
     def is_farmable(self):
         return self.monster.is_farmable
+
+    @property
+    def steals(self):
+        return [ItemObject.get(i) for i in self.steal_item_ids if i < 0xFF]
 
     @property
     def loot(self):
@@ -1726,8 +1796,9 @@ class FourPackObject(PackObject):
         return False
 
     def cleanup(self):
-        if MusicObject.flag in get_flags():
-            return
+        # TODO: re-enable this when music randomization is implemented
+        #if MusicObject.flag in get_flags():
+        #    return
         for f in self.formations:
             f.clear_music()
 
@@ -1901,11 +1972,13 @@ class FormationObject(TableObject):
 
     @property
     def enemies(self):
-        return [MonsterObject.get(eid) for eid in self.true_enemy_ids]
+        true_enemy_ids = [eid for eid in self.true_enemy_ids if eid <= MonsterObject.count]
+        return [MonsterObject.get(eid) for eid in true_enemy_ids]
 
     @cached_property
     def old_enemies(self):
-        return [MonsterObject.get(eid) for eid in self.old_true_enemy_ids]
+        old_true_enemy_ids = [eid for eid in self.old_true_enemy_ids if eid <= MonsterObject.count]
+        return [MonsterObject.get(eid) for eid in old_true_enemy_ids]
 
     @property
     def rank(self):
@@ -2039,8 +2112,8 @@ class MonsterSpriteObject(TableObject):
 
 
 class MonsterPaletteObject(PaletteMixin):
-    flag = 'k'
-    flag_description = 'monster palettes'
+    #flag = 'k'
+    #flag_description = 'monster palettes'
 
     @property
     def valid_indexes(self):
@@ -2139,6 +2212,7 @@ class EquipmentStatsObject(TableObject):
 
 class ItemObject(TableObject):
     custom_random_enable = 'i'
+    _printme = "items"
 
     mutate_attributes = {
         'power': None,
@@ -2162,6 +2236,14 @@ class ItemObject(TableObject):
     def magic_mutate_valid(self):
         return (EquipabilityObject.flag in get_flags() and self.equipability
                 and 1 <= (self.itemtype & 0x7) <= 5)
+
+    @property
+    def type(self):
+        return ItemType(self.itemtype & 0x07)
+
+    @property
+    def sub_type(self):
+        return ITEM_SUBTYPE[ItemNameObject.get(self.index).name_text[0]]
 
     @property
     def name(self):
@@ -2650,11 +2732,258 @@ class ItemObject(TableObject):
                 self.otherproperties = 0
                 self.itemtype = 6
 
+    def printme(self):
+        sub_type = self.sub_type.capitalize()
+        type = self.type
+        type_flags = get_flags_string_from_byte(ITEM_TYPE_FLAG, self.itemtype & 0xF0)
+
+        if type == ItemType.ITEM:
+            sub_type = '---'
+            if self.name.endswith('Tab'):
+                sub_type = 'Tab'
+            elif self.name.endswith('Doll'):
+                sub_type = 'Doll'
+            elif self.name.endswith('Scroll'):
+                sub_type = 'Scroll'
+
+        if type == ItemType.RELIC or type == ItemType.AETHER:
+            sub_type = "---"
+
+        targeting_str = get_flags_string_from_byte(ITEM_TARGETING_FLAGS, self.targeting)
+        price_str = f"{self.price} Gil"
+
+        if type != ItemType.AETHER and type.value <= ItemType.RELIC.value:
+            spell_cast_flags = get_flags_string_from_byte(SPELL_FLAGS, self.breakeffect & 0xC0) 
+            if self.breakeffect & 0x40 or self.breakeffect & 0x80:
+                spell_cast = SkillObject.get(self.learnspell).name
+                spell_cast_str = f"{spell_cast}, {spell_cast_flags}"
+            else:
+                spell_cast_str = 'None'
+
+        if type != ItemType.AETHER and type != ItemType.ITEM:
+            character_names = []
+            for i in range(14):
+                if self.equipability & (1 << i):
+                    character_names.append(to_ascii(CharNameObject.get(i).name_text).replace("_", " ").strip())
+            character_names_str = ", ".join(character_names)
+
+        spell_learn = ''
+        if self.learnspell <= 0x3F and self.learnrate > 0:
+            spell_learn = SkillObject.get(self.learnspell).name
+        spell_learn_str = 'None' if spell_learn == '' else f"{spell_learn} at {self.learnrate}%"
+
+        field_effects = get_flags_string_from_byte(ITEM_FIELD_EFFECT, self.fieldeffect)
+        
+        status_immunity = get_string_flags(ITEM_STATUS_IMMUNITY_1, self.statusprotect1)
+        status_immunity += get_string_flags(ITEM_STATUS_IMMUNITY_2, self.statusprotect2)
+        status_immunity_str = get_flags_string(status_immunity)
+
+        status_helpful_str = get_flags_string_from_byte(ITEM_STATUS_HELPFUL, self.statusacquire3)
+
+        status_harmful_str = get_flags_string_from_byte(ITEM_STATUS_HARMFUL, self.statusacquire2)
+
+        relic_effects = get_string_flags(RELIC_EFFECTS_1, self.statboost1)
+        relic_effects += get_string_flags(RELIC_EFFECTS_2, self.special1)
+        relic_effects += get_string_flags(RELIC_EFFECTS_3, self.statboost2)
+        relic_effects += get_string_flags(RELIC_EFFECTS_4, self.special2)
+        relic_effects += get_string_flags(RELIC_EFFECTS_5, self.special3)
+        relic_effects_str = get_flags_string(relic_effects)
+
+        block = get_string_flags(ITEM_BLOCK_SPECIAL_EFFECT, self.specialaction & 0x03)
+        block += get_string_flags(ITEM_BLOCK_TYPE, (self.specialaction & 0x0C) >> 2)
+        block_str = get_flags_string(block)
+
+        bonuses = []
+        bonus = ITEM_STAT_BONUS[self.speedvigor & 0x0F]
+        if bonus != '':
+            bonuses.append(f"Vigor {bonus}")
+        bonus = ITEM_STAT_BONUS[self.speedvigor & 0xF0]
+        if bonus != '':
+            bonuses.append(f"Speed {bonus}")
+        bonus = ITEM_STAT_BONUS[self.magstam & 0x0F]
+        if bonus != '':
+            bonuses.append(f"Stamina {bonus}")
+        bonus = ITEM_STAT_BONUS[self.magstam & 0xF0]
+        if bonus != '':
+            bonuses.append(f"Magic Power {bonus}")
+        bonuses = sorted(bonuses)
+        evade = []
+        bonus = ITEM_EVASION[self.mblockevade & 0x0F]
+        if bonus != '':
+            bonuses.append(f"Evade {bonus}")
+        bonus = ITEM_EVASION[self.mblockevade & 0xF0]
+        if bonus != '':
+            bonuses.append(f"Magic Evade {bonus}")
+        bonuses = bonuses + evade
+        bonuses_str = ', '.join(bonuses) if len(bonuses) > 0 else 'None'
+
+        if type.value <= ItemType.WEAPON.value:
+            attack_power = None
+            for exclusion in ATTPOW_EXCLUSIONS:
+                if exclusion["item_id"] == self.index:
+                    attack_power = str(exclusion["attack_power"])
+                    break
+            if attack_power is None:
+                attack_power = str(self.power)
+            hit_rate = str(self.hitmdef)
+
+        if type.value >= ItemType.ARMOR.value and type != ItemType.ITEM:
+            defense_power = str(self.power)
+            magic_defense = str(self.hitmdef)
+
+        if type == ItemType.ITEM:
+            item_flags = get_flags_string_from_byte(ITEM_FLAGS, self.otherproperties)
+            usage = "Remove" if self.otherproperties & 0x20 else "Apply"
+            power = str(self.power)
+            special_effects = ITEM_SPECIAL_EFFECT[(self.specialaction & 0xF0) >> 4]
+
+            item_status = get_string_flags(ITEM_ACTOR_STATUS_1, self.elemabsorbs)
+            item_status += get_string_flags(ITEM_ACTOR_STATUS_2, self.elemnulls)
+            item_status += get_string_flags(ITEM_ACTOR_STATUS_3, self.elemweaks)
+            item_status += get_string_flags(ITEM_ACTOR_STATUS_4, self.statusacquire2)
+            item_statuses = get_flags_string(item_status)
+            item_statuses_str = f"{usage} {item_statuses}" if item_statuses != 'None' else 'None'
+
+        if type == ItemType.WEAPON:
+            elements = get_flags_string_from_byte(ELEMENTS_ROTDS, self.elements)
+            weapon_flags = get_flags_string_from_byte(WEAPON_FLAGS, self.otherproperties)
+
+        if type.value >= ItemType.ARMOR.value and type != ItemType.ITEM:
+            element_half = get_flags_string_from_byte(ELEMENTS_ROTDS, self.elements)
+            element_absorb = get_flags_string_from_byte(ELEMENTS_ROTDS, self.elemabsorbs)
+            element_null = get_flags_string_from_byte(ELEMENTS_ROTDS, self.elemnulls)
+            element_weak = get_flags_string_from_byte(ELEMENTS_ROTDS, self.elemweaks)
+
+        weapon_special_effects = self.create_flags(WEAPON_SPECIAL_EFFECT)
+        item_special_effects = self.create_flags(ITEM_SPECIAL_EFFECT)
+
+        if type == ItemType.WEAPON:
+            effects = []
+            special_effects = weapon_special_effects.get((self.specialaction & 0xF0) >> 4)
+            if special_effects !='None':
+                effects.append(special_effects)
+            if relic_effects_str != 'None':
+                effects.append(relic_effects_str)
+            effects_str = ', '.join(effects) if len(effects) > 0 else 'None'
+
+        if type == ItemType.ITEM:
+            effects_str = item_special_effects.get((self.specialaction & 0xF0) >> 4)
+
+        s = ''
+        if type == ItemType.WEAPON:
+            s += f"[{self.index:03}] {self.name.replace('_', ' ').strip()} ({sub_type} {type.name})\n"
+            s += "/-------------------------------------\\\n"
+            s += f"| Attack Power: {attack_power:>3} | Hit Rate: {hit_rate:>5} |\n"
+            s += f"| Cost: {price_str:>11} | Element: {elements:>6} |\n"
+            s += "\\-------------------------------------/\n"
+            s += f"Equipable by: {character_names_str}\n"
+            if targeting_str != 'None':
+                s += f"Targeting: {targeting_str}\n"
+            if bonuses_str != 'None':
+                s += f"Bonuses: {bonuses_str}\n"
+            if status_immunity_str != 'None':
+                s += f"Status Immunity: {status_immunity_str}\n"           
+            if status_helpful_str != 'None':
+                s += f"Status Helpful: {status_helpful_str}\n"
+            if status_harmful_str != 'None':
+                s += f"Status Harmful: {status_harmful_str}\n"
+            if spell_learn_str != 'None':
+                s += f"Spell Learn: {spell_learn_str}\n"
+            if spell_cast_str != 'None':
+                s += f"Spell Cast: {spell_cast_str}\n"
+            if effects_str != 'None':
+                s += f"Special effects: {effects_str}\n"
+            if field_effects != 'None':
+                s += f"Field Effects: {field_effects}\n"
+            if weapon_flags != 'None':
+                s += f"Flags: {weapon_flags}\n"
+        elif type == ItemType.ITEM:
+            s += f"[{self.index:03}] {self.name.replace('_', ' ').strip()} ({sub_type} {type.name})\n"
+            s += "/-------------------------------------\\\n"
+            s += f"| Power: {power:>9} | Cost: {price_str:>10} |\n"
+            s += "\\-------------------------------------/"          
+            if targeting_str != 'None':
+                s += f"Targeting: {targeting_str}\n"
+            if effects_str != 'None':
+                s += f"Special effects: {effects_str}\n"
+            if item_statuses_str != 'None':
+                s += f"Status Effects: {item_statuses_str}\n"
+            if item_flags != 'None':
+                s += f"Flags: {item_flags}\n"
+        elif type == ItemType.AETHER:
+            s += f"[{self.index:03}] {self.name.replace('_', ' ').strip()} ({sub_type} {type.name})\n"
+            s += "/-------------------------------------\\\n"
+            s += f"| Attack Power: {attack_power:>3} | Cost: {price_str:>9} |\n"
+            s += f"| Hit Rate: {hit_rate:>7} |                 |\n"
+            s += "\\-------------------------------------/\n"
+            if targeting_str != 'None':
+                s += f"Targeting: {targeting_str}\n"
+        else:
+            s += f"[{self.index:03}] {self.name.replace('_', ' ').strip()} ({sub_type} {type.name})\n"
+            s += "/-------------------------------------\\\n"
+            s += f"| Defense: {defense_power:>7} | Mag.Defense: {magic_defense:>3} |\n"
+            s += f"| Cost: {price_str:>10} |                  |\n"
+            s += "\\-------------------------------------/\n"
+            s += f"Equipable by: {character_names_str}\n"        
+            if targeting_str != 'None':
+                s += f"Targeting: {targeting_str}\n"
+            if bonuses_str != 'None':
+                s += f"Bonuses: {bonuses_str}\n"
+            if element_absorb != 'None':
+                s += f"Element Absorb: {element_absorb}\n"
+            if element_weak != 'None':
+                s += f"Element Weak: {element_weak}\n"
+            if element_null != 'None':
+                s += f"Element Null: {element_null}\n"
+            if element_half != 'None':
+                s += f"Element Half: {element_half}\n"
+            if status_immunity_str != 'None':
+                s += f"Status Immunity: {status_immunity_str}\n"
+            if status_helpful_str != 'None':
+                s += f"Status Helpful: {status_helpful_str}\n"
+            if status_harmful_str != 'None':
+                s += f"Status Harmful: {status_harmful_str}\n"
+            if spell_cast_str != 'None':
+                s += f"Spell Cast: {spell_cast_str}\n"
+            if spell_learn_str != 'None':
+                s += f"Spell Learn: {spell_learn_str}\n"
+            if field_effects != 'None':
+                s += f"Field Effects: {field_effects}\n"
+        return s
+
+
+
+    def create_flags(self, ref_list):
+        if isinstance(ref_list, list):
+            new_list = []
+            for index in range(len(ref_list)):
+                self.add_flag_value(new_list, ref_list[index])
+        elif isinstance(ref_list, dict):
+            new_list = {}
+            for key, value in ref_list.items():
+                out_values = []
+                values = value.split(",")
+                values = [v.strip() for v in values]
+                for v in values:
+                    self.add_flag_value(out_values, v)
+                new_list[key] = ", ".join(out_values)
+        return new_list
+
+    def add_flag_value(self, out_value, value):
+        sv = value.split("-")
+        if len(sv) == 1:
+            out_value.append(sv[0])
+        elif sv[0] == "itemname":
+            out_value.append(ItemNameObject.get(int(sv[1])).name.replace("_", " ").strip())
+        elif sv[0] == "battlecommandname":
+            out_value.append(to_ascii(CmdNameObject.get(int(sv[1])).name_text).replace("_", " ").strip())
+
+
 
 class EsperObject(TableObject):
-    flag = 'e'
-    flag_description = 'espers'
-    custom_random_enable = True
+    #flag = 'e'
+    #flag_description = 'espers'
+    #custom_random_enable = True
 
     randomize_attributes = ['bonus']
 
@@ -2895,8 +3224,8 @@ class EntranceObject(TableObject): pass
 
 
 class NPCPaletteObject(PaletteMixin):
-    flag = 'l'
-    flag_description = 'character palettes'
+    #flag = 'l'
+    #flag_description = 'character palettes'
 
     SKINTONES = [((31, 24, 17), (25, 13, 7)),
                  ((31, 23, 15), (25, 15, 8)),
@@ -3127,10 +3456,11 @@ class CharacterObject(TableObject):
     flag = 'c'
     flag_description = 'characters'
     custom_random_enable = True
+    _printme = "characters"
 
     randomize_attributes = [
         'hp', 'mp', 'vigor', 'speed', 'stamina', 'magpwr',
-        'batpwr', 'def', 'magdef', 'evade', 'mblock',
+        'batpwr', 'defense', 'magdef', 'evade', 'mblock',
         ]
     mutate_attributes = {
         'hp': None,
@@ -3140,7 +3470,7 @@ class CharacterObject(TableObject):
         'stamina': None,
         'magpwr': None,
         'batpwr': None,
-        'def': None,
+        'defense': None,
         'magdef': None,
         'evade': None,
         'mblock': None,
@@ -3318,6 +3648,28 @@ class CharacterObject(TableObject):
                         in get_activated_patches())
                 assert 0x11 not in self.commands
 
+    def printme(self):
+        weapon = ItemObject.get(self.weapon).name.replace("_", " ").strip() if self.weapon != 0xFF else 'Nothing'
+        shield = ItemObject.get(self.shield).name.replace("_", " ").strip() if self.shield != 0xFF else 'Nothing'
+        helmet = ItemObject.get(self.helm).name.replace("_", " ").strip() if self.helm != 0xFF else 'Nothing'
+        armor = ItemObject.get(self.armor).name.replace("_", " ").strip() if self.armor != 0xFF else 'Nothing'
+        relics = ", ".join(ItemObject.get(id).name.replace("_", " ").strip() if id != 0xFF else 'Nothing' for id in self.relics)
+        commands = ", ".join(to_ascii(CmdNameObject.get(id).name_text).replace("_", " ").strip() for id in self.commands if id != 0xFF)   
+        s =  f"{self.index:02} - {self.name.replace("_", " ").strip()}\n"
+        s += "/------------------------------------\\\n"
+        s += "| HP: {0} | BPOW: {1} | SPD: {2} |\n".format(str(self.hp).rjust(5, ' '), str(self.batpwr).rjust(4, ' '), str(self.speed).rjust(4, ' '))  
+        s += "| MP: {0} | MPOW: {1} | VGR: {2} |\n".format(str(self.mp).rjust(5, ' '), str(self.magpwr).rjust(4, ' '), str(self.vigor).rjust(4, ' ')) 
+        s += "| EVD: {0} | DEF: {1} | STM: {2} |\n".format(str(self.evade).rjust(4, ' '), str(self.defense).rjust(5, ' '), str(self.stamina).rjust(4, ' '))
+        s += "| MBLK: {0} | MDEF: {1} |           |\n".format(str(self.mblock).rjust(3, ' '), str(self.magdef).rjust(4, ' '))
+        s += "\\------------------------------------/\n"
+        s += f"Weapon: {weapon}\n"
+        s += f"Shield: {shield}\n"
+        s += f"Helmet: {helmet}\n"
+        s += f"Armor: {armor}\n"
+        s += f"Relics: {relics}\n"
+        s += f"Commands: {commands}\n"
+        return s
+
 
 class ExperienceObject(TableObject):
     def cleanup(self):
@@ -3472,8 +3824,47 @@ class ChestObject(TableObject):
                 self.contents = c.contents
                 break
 
+    def printme(self):
+        if self.misc & 0x80:
+            s = 'Gold: '
+            c = f"{self.contents * 100} Gil"
+        elif self.misc & 0x40:
+            s = 'Item: '
+            c = ItemObject.get(self.contents).name.replace("_", " ").strip()
+        elif self.misc & 0x20:
+            s = 'Miab: '
+            pack = TwoPackObject.get(self.contents)
+            f1 = FormationObject.get(pack.common)
+            f2 = FormationObject.get(pack.rare) if pack.is_random else None
+            enemies = []
+            for i in range(6):
+                if f1.enemies_present & (1 << i):
+                    eid = f1.enemy_ids[i]
+                    if f1.bossbyte & (1 << i):
+                        eid |= 0x100
+                    enemies.append(MonsterObject.get(eid).name.replace("_", " ").strip())
+            c1 = ", ".join(enemies)
+            c2 = ''
+            if f2 is not None:
+                enemies = []
+                for i in range(6):
+                    if f2.enemies_present & (1 << i):
+                        eid = f2.enemy_ids[i]
+                        if f2.bossbyte & (1 << i):
+                            eid |= 0x100
+                        enemies.append(MonsterObject.get(eid).name.replace("_", " ").strip())
+                c2 = ", ".join(enemies)
+            c = f"{c1} or {c2}" if c2 != '' else c1
+
+        else:
+            s = 'Empty'
+            c = ''
+        return s + c
+
 
 class LocationObject(TableObject):
+    _printme = 'treasures'
+
     @property
     def events(self):
         return EventObject.getgroup(self.index)
@@ -3531,13 +3922,21 @@ class LocationObject(TableObject):
             setattr(self, attr, value)
         self.music = new_music
 
+    def printme(self):
+        chests = self.chests
+        s = ''
+        if chests != []:
+            s += f"[{self.index:03x}] {MAP_NAMES_ROTDS[self.index]}\n"
+            for c in chests:
+                s += f"{c.printme()}\n"
+        return s
 
 class FieldPaletteObject(TableObject): pass
 class LongEntranceObject(TableObject): pass
 
 class CharEsperObject(TableObject):
-    flag = 'a'
-    flag_description = 'esper allocations'
+    #flag = 'a'
+    #flag_description = 'esper allocations'
 
     @classproperty
     def esper_names(cls):
@@ -4676,10 +5075,30 @@ def import_all(object_list, dirname='import'):
             data = json.loads(f.read())
         obj.import_all(data)
 
+def print_all(object_list):
+    from os import mkdir
+    PRINTME_DIRECTORY = 'printme'
+    try:
+        mkdir(PRINTME_DIRECTORY)
+    except FileExistsError:
+        pass
+    printme_objects = [o for o in object_list if hasattr(o, '_printme')]
+    for obj in printme_objects:
+        name = obj._printme
+        print(f"Exporting {name}")
+        fn = path.join(PRINTME_DIRECTORY, f"{name}.txt")
+        s = ''
+        for instance in obj.every:
+            inst = instance.printme()
+            if inst != '':
+                s += "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+                s += f"{inst}\n"
+        with open(fn, 'w+') as f:
+            f.write(s)
 
 if __name__ == '__main__':
     try:
-        print('You are using the Beyond Chaos Gaiden '
+        print('You are using the Beyond Chaos Gaiden RotDS '
               'randomizer version %s.' % VERSION)
 
         ALL_OBJECTS = [g for g in globals().values()
@@ -4687,19 +5106,7 @@ if __name__ == '__main__':
                        and g not in [TableObject]]
 
         codes = {
-            'fanatix':      ['fanatix'],
-            'wildcommands': ['wildcommands'],
-            'easymodo':     ['easymodo'],
-            'bonanza':      ['bonanza'],
-            'espffect':     ['espffect'],
-            'effectmas':    ['effectmas'],
-            'effectory':    ['effectory'],
-            'effectster':   ['effectster'],
-            'treaffect':    ['treaffect'],
-            'espercutegf':  ['espercutegf'],
-            'naturalstats': ['naturalstats'],
-            'export':       ['export'],
-            'import':       ['import'],
+            'printme':      ['printme']
         }
 
         run_interface(ALL_OBJECTS, snes=True, codes=codes,
@@ -4710,11 +5117,6 @@ if __name__ == '__main__':
 
         for code in sorted(get_activated_codes()):
             print('Code "%s" activated.' % code)
-
-        tm = gmtime(get_seed())
-        if tm.tm_mon == 4 and tm.tm_mday == 1:
-            activate_code('fanatix')
-            FOOLS = True
 
         if CmdChangeFBObject.flag in get_flags():
             if get_global_label() in ['FF6_NA_1.0', 'FF6_NA_1.1']:
@@ -4758,6 +5160,9 @@ if __name__ == '__main__':
             with open('junction.spoiler.%s.txt' % get_seed(),
                       'w+', encoding='utf8') as f:
                 f.write(JunctionObject.report)
+
+        if 'printme' in get_activated_codes():
+            print_all(ALL_OBJECTS)
 
         finish_interface()
 

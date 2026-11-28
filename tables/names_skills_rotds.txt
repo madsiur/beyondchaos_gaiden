@@ -1,0 +1,256 @@
+Fireball
+Icicle
+Spark
+Virus
+Drain
+Scorch
+Freeze
+Storm
+Plague
+Inferno
+Blizzard
+Nova
+Break
+Death
+Holy
+Flare
+Splash
+Flood
+Vortex
+Meteor
+Ultima
+Quake
+Gravity
+Meltdown
+Meteo
+Slow
+Expel
+Mute
+Protect
+Sleep
+Confuse
+Haste
+Stop
+Frenzy
+Levitate
+Hex
+Reflect
+Shell
+Vanish
+Hastega
+Slowga
+Osmose
+Teleport
+Scan
+Dispel
+Cure
+Cura
+Curaga
+Raise
+Arise
+Purify
+Esuna
+Regen
+Reraise
+Ramuh
+Ifrit
+Shiva
+Terra
+Midgar Zolom
+Ymir
+Madeen
+Leviathan
+K.Tonberry
+Ark
+Valsparda
+Odin
+Doomtrain
+Bahamut
+Anima
+BlackWaltzes
+Soul Calibur
+Spiky Tiger
+Yu Yevon
+Carbuncle
+Search Ghost
+Sylph
+Vysage
+Unicorn
+Fenrir
+Hades
+Phoenix
+Fire Scroll
+Water Scroll
+Bolt Scroll
+Dark Force
+Braver
+Climhazzard
+Blade Beam
+Omnislash
+Force Steal
+Meteor Sword
+Finish Touch
+Omnislash V5
+Thunder Fist
+Aura Blast
+Meteor Smash
+Rising Phoenix
+Cobra Strike
+Whirlwind Cut
+Blizzard Cannon
+Hundred Fists
+Wind Slash
+Sun Bath
+Razor Leaf
+Tranquility
+Sand Storm
+Antlion
+Will-o'-the-Wisp
+Apparition
+Rock Slide
+Sonic Boom
+El Nino
+Twin Plasma
+Pitfall Trap
+Cave In
+Snowball
+Avalanche
+Cockatrice
+Wombat
+Mongoose
+Tapir
+Boar Brigade
+Raccoon
+Poison Frog
+Snow Rabbit
+Poison Nova
+Psycho Blade
+Waterkick
+Wave Cutter
+Beat Rush
+Havoc
+Magma Beam
+Frozen Beam
+Thunder Beam
+Poison Storm
+Revitalize
+Life Force
+Magitek Barrier
+Magitek Missile
+Death Sentence
+Death Roulette
+Tsunami
+Aquatic Breath
+Aero
+1000 Needles
+Mighty Guard
+Revenge
+White Wind
+Level 5 Death
+Level 4 Flare
+Level 3 Confuse
+Anti-Reflect
+Level ? Holy
+Orb of Travel
+Force Field
+Black Shock
+Cursed Breath
+Transfusion
+Rippler
+Rock Barrage
+Quasar
+Shadow Flare
+Self-Destruct
+Swine Song
+Soulfire
+Nether Shot
+Animate Dead
+Scintillation
+Lullaby
+Acid Rain
+Vertigo
+Megazerk
+Silence
+Energy Web
+Primal Rage
+Delta Attack
+Entangle
+Blaster
+Cyclonic
+Blaze
+Atomic Ray
+Magitek Laser
+Aerods
+Wave Storm
+Mega Volt
+Giga Volt
+Frost Bite
+Absolute Zero
+Magnitude Eight
+Crimson Moon
+Flash Rain
+Magitek Barrier
+Heartless Angel
+Barrier Change
+Flee - Runs away
+50 Gs
+Mind Blast
+Frozen Tomb
+Flare Star
+Love Token
+Seize
+Reverse Polarity
+Air Blast
+Beam Out
+Crossfire
+Scatter Missiles
+Charm
+Freezing Dust
+Tentacle
+Hyper Drive
+Maelstrom
+Poltergasm
+Toxic Bomb
+Inhale
+Chaotic Disaster
+Shrapnel Blades
+Search Scope
+Corrosive Acid
+Timebomb
+Discard
+Death Pact
+Missile
+Dark Matter
+Ninth Dimension
+Anti-magic Field
+Soul Drain
+Dread Gaze
+Shock Wave
+Wildfire
+Soulshatter
+Gale Cut
+Energy Blade
+Life Purge 
+Saintly Beam
+Hell Wind
+Lifeshaver
+Dancing Flame
+Earth Surge
+Attack
+Special
+Deus Blade
+Omnishredder
+Sublime Eclipse
+Fury Claw
+Crisis Pillar
+Devil's Flash
+Atomic Drop
+Black Hole
+Chocobo Stampede
+Starflare Bombs
+Laser Light Show
+Echo Strike
+Genesis Rock
+Fang Rush
+Lucky Bunny
+??????????
