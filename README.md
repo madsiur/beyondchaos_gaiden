@@ -20,13 +20,13 @@ Input a numerical seed value here, or leave it blank if you don't care.
 
 ### Flags
 
-`c`  Randomize characters.
-`i`  Randomize equipment stats.
-`m`  Randomize monsters.
-`p`  Randomize shops.
-`q`  Randomize equipment.
-`t`  Randomize treasure.
-`v`  Randomize nothing.
+`c`  Randomize characters.  
+`i`  Randomize equipment stats.  
+`m`  Randomize monsters.  
+`p`  Randomize shops.  
+`q`  Randomize equipment.  
+`t`  Randomize treasure.  
+`v`  Randomize nothing.  
 
 Note: Even though the character commands flag `o` is available in the menu, it cannot be used right now and will throw an error, stopping the ROM randomization. For the same reason you cannot randomize "all flag" by leaving the field blank because it would use character command flag `o`.
 
